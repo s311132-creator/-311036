@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>耐痛指數測試</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        input[type=range] {
+            width: 100%;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            background: #007BFF;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>耐痛指數測試</h2>
+    <p>請拖動滑桿選擇你的耐痛程度：</p>
+
+    <input type="range" min="1" max="10" value="5" id="painRange">
+    <p>目前數值：<span id="value">5</span></p>
+
+    <button onclick="showResult()">查看結果</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    const range = document.getElementById("painRange");
+    const value = document.getElementById("value");
+
+    range.oninput = function() {
+        value.textContent = this.value;
+    }
+
+    function showResult() {
+        const score = range.value;
+        let text = "";
+
+        if (score <= 3) {
+            text = "😖 怕痛型：連打針都會緊張！";
+        } else if (score <= 6) {
+            text = "🙂 普通型：一般疼痛還可以忍受";
+        } else if (score <= 8) {
+            text = "💪 耐痛型：你算蠻能忍的！";
+        } else {
+            text = "🔥 超強型：你是鋼鐵人嗎？";
+        }
+
+        document.getElementById("result").textContent = text;
+    }
+</script>
+
+</body>
+</html>
